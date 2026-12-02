@@ -77,7 +77,7 @@
       <div class="v5-fbar"><span>${esc(t('reach'))}</span><i></i><i></i><i></i></div>
       <div class="v5-fbar"><span>${esc(t('engage'))}</span><i></i><i></i></div>
       <div class="v5-fbar"><span>${esc(t('action'))}</span><i></i></div></div>
-      <div class="v5-serp" dir="ltr"><span class="u">karam-isaid-portfolio.vercel.app</span><span class="t">${esc(t('serpTitle'))}</span><span class="d">${esc(t('serpDesc'))}</span></div></div>`;
+      <div class="v5-serp" dir="ltr"><span class="u">karam-isaid-beyond-the-frame.github.io</span><span class="t">${esc(t('serpTitle'))}</span><span class="d">${esc(t('serpDesc'))}</span></div></div>`;
   }
   function vizAI() {
     const imgs = ['assets/brand/posters/beyond-the-frame.jpg', 'assets/instagram/personal/DfANPCvOdeS.jpg', 'assets/brand/posters/seo-behind-the-result.jpg']
