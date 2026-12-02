@@ -53,7 +53,7 @@
    const settings=data.settings,title=settings['seo_title_'+lang()],description=settings['seo_description_'+lang()]||(ar?'كرم اسعيد — تسويق رقمي وإنتاج بصري وفيديو. استكشف الأعمال وتواصل لمناقشة مشروعك.':'Karam Isaid — digital marketing, visual design and video. Explore published work and discuss your project.');
    if(title)document.title=title;
    for(const [selector,value]of [['meta[name="description"]',description],['meta[property="og:description"]',description],['meta[property="og:title"]',title]])if(value)document.querySelector(selector)?.setAttribute('content',value);
-   const canonical=core.url(settings.site_url);if(canonical){const url=new URL(page==='portfolio'?'portfolio/':'',canonical.endsWith('/')?canonical:canonical+'/');let link=document.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.append(link);}link.href=url.href;}
+   const canonical=core.url(settings.site_url);let canonicalHost='';try{canonicalHost=canonical?new URL(canonical).host:'';}catch(e){}if(canonical&&canonicalHost===location.host){const url=new URL(page==='portfolio'?'portfolio/':'',canonical.endsWith('/')?canonical:canonical+'/');let link=document.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.append(link);}link.href=url.href;}
    if(new URLSearchParams(location.search).get('cms-preview')==='1'){let robots=document.querySelector('meta[name=robots]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.append(robots);}robots.content='noindex,nofollow';}
    document.documentElement.dataset.cmsStatus=data.status;
  }
