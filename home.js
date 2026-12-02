@@ -86,7 +86,7 @@
     if(submit)submit.textContent=connected?(next==='ar'?'إرسال طلب المشروع':'Send project inquiry'):translations[next].briefSubmit;
     const note=$('[data-t="briefNote"]');if(note)note.textContent=connected?(next==='ar'?'يُرسل الطلب إلى صندوق الاستفسارات الخاص.':'Your inquiry is sent to the private project inbox.'):translations[next].briefNote;
     window.dispatchEvent(new CustomEvent('karam:language',{detail:{language:next}}));
-    document.title = next === 'ar' ? 'كرم اسعيد — ما وراء الإطار' : 'Karam Isaid — Beyond the Frame';
+    document.title = next === 'ar' ? 'كرم اسعيد (Karam Isaid) — تسويق رقمي وإبداع بالذكاء الاصطناعي | ما وراء الإطار' : 'Karam Isaid (كرم اسعيد) — Digital Marketer & AI Creative | Beyond the Frame';
   }
   function setLink(el, url) {
     el.href = url;
