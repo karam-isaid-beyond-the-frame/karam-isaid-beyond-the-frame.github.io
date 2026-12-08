@@ -19,7 +19,7 @@ window.KARAM_SITE = {
   photo: '',     // optional image path: 'assets/karam-photo.jpg'
   portfolio: 'portfolio/index.html',
   homepage: '../index.html',
-  portfolioPDF: 'portfolio/assets/Karam-Portfolio-Scrollable.pdf',
+  portfolioPDF: 'portfolio/assets/Karam-Portfolio-Scrollable.pdf?v=2026-12',
   showreelVideo: '',  // optional 'assets/karam-showreel.mp4'
   showreelPoster: '',  // optional 'assets/showreel-poster.jpg'
   // Tools shown on the homepage toolkit band and in the 'What I do' cards. Only list tools you actually use.
