@@ -443,10 +443,16 @@ async function saveSectionEditor(publish){
  }catch(error){$('#sectionEditorMessage').textContent=error.message||'Unable to save.';}finally{btn.disabled=false;}
 }
 
+const recoveryMode=/type=recovery/.test(location.hash);
+const recoveryError=(()=>{const m=location.hash.match(/error_description=([^&]+)/);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'';})();
+function showRecovery(){$('#loginForm').hidden=true;$('#recoveryForm').hidden=false;$('#newPassword').focus();}
 async function restoreSession(){
  if(!configured||!window.supabase){$('#setupWarning').hidden=false;$('#loginSubmit').disabled=true;return;}
  db=window.supabase.createClient(conf.url,conf.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
- const {data:{user},error}=await db.auth.getUser();if(!error&&user)await authorize(user);
+ db.auth.onAuthStateChange(event=>{if(event==='PASSWORD_RECOVERY')showRecovery();});
+ if(recoveryError)$('#loginError').textContent='Reset link problem: '+recoveryError+'. Request a new link with "Forgot password?".';
+ const {data:{user},error}=await db.auth.getUser();
+ if(!error&&user){if(recoveryMode){showRecovery();return;}await authorize(user);}
 }
 async function authorize(user){
  const {data,error}=await db.from('cms_admins').select('user_id').eq('user_id',user.id).maybeSingle();
@@ -459,6 +465,26 @@ $('#loginForm').addEventListener('submit',async e=>{
  const btn=$('#loginSubmit');btn.disabled=true;$('#loginError').textContent='';
  try{const {data,error}=await db.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value});if(error)throw error;await authorize(data.user);}
  catch(error){$('#loginError').textContent=error.message||'Sign in failed.';}
+ finally{btn.disabled=false;}
+});
+$('#forgotPassword').addEventListener('click',async()=>{
+ const msg=$('#loginError');const email=$('#loginEmail').value.trim();
+ if(!email){msg.textContent='Type your email above first, then press "Forgot password?".';$('#loginEmail').focus();return;}
+ if(!db)return;const btn=$('#forgotPassword');btn.disabled=true;
+ try{const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;msg.textContent='Check your inbox: we sent you a link to set a new password.';}
+ catch(error){msg.textContent=error.message||'Could not send the reset email.';}
+ finally{btn.disabled=false;}
+});
+$('#recoveryForm').addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('#recoveryError');msg.textContent='';
+ const pw=$('#newPassword').value,pw2=$('#newPassword2').value;
+ if(pw.length<8){msg.textContent='Use at least 8 characters.';return;}
+ if(pw!==pw2){msg.textContent='The two passwords do not match.';return;}
+ const btn=$('#recoverySubmit');btn.disabled=true;
+ try{const {data,error}=await db.auth.updateUser({password:pw});if(error)throw error;
+  history.replaceState(null,'',location.pathname);$('#newPassword').value='';$('#newPassword2').value='';
+  $('#recoveryForm').hidden=true;$('#loginForm').hidden=false;await authorize(data.user);}
+ catch(error){msg.textContent=error.message||'Could not save the new password.';}
  finally{btn.disabled=false;}
 });
 $('#logout').addEventListener('click',async()=>{await db.auth.signOut();$('#adminShell').hidden=true;$('#loginLayout').hidden=false;$('#loginPassword').value='';});
